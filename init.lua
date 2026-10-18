@@ -113,7 +113,10 @@ require("lazy").setup({
 				})
 
 				lspconfig.clangd.setup({
-					cmd = { "clangd", "--query-driver=/usr/bin/arm-none-eabi-g++" },
+					cmd = {
+						"clangd",
+						"--query-driver=/usr/bin/arm-none-eabi-g++,/usr/bin/avr-gcc,/usr/bin/arm-none-eabi-gcc",
+					},
 					filetypes = { "c", "cpp", "objc", "objcpp" },
 					root_dir = lspconfig.util.root_pattern("compile_commands.json", "compile_flags.txt", ".git"),
 				})
