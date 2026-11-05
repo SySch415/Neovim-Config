@@ -115,10 +115,11 @@ require("lazy").setup({
 				lspconfig.clangd.setup({
 					cmd = {
 						"clangd",
-						"--query-driver=/usr/bin/arm-none-eabi-g++,/usr/bin/avr-gcc,/usr/bin/arm-none-eabi-gcc",
+						"--query-driver=/usr/bin/arm-none-eabi-g++,/usr/bin/avr-gcc,/usr/bin/arm-none-eabi-gcc,"
+							.. vim.fn.expand("~") .. "/zephyr-sdk-*/gnu/*/bin/*-zephyr-*-g*",
 					},
 					filetypes = { "c", "cpp", "objc", "objcpp" },
-					root_dir = lspconfig.util.root_pattern("compile_commands.json", "compile_flags.txt", ".git"),
+					root_dir = lspconfig.util.root_pattern(".clangd", "compile_commands.json", "compile_flags.txt", ".git"),
 				})
 			end,
 		},
