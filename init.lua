@@ -33,6 +33,9 @@ require("lazy").setup({
 
 		{ import = "lazyvim.plugins.extras.ui.mini-animate" },
 
+		-- smear cursor (extra also disables mini.animate's cursor animation)
+		{ import = "lazyvim.plugins.extras.ui.smear-cursor" },
+
 		{ import = "lazyvim.plugins.extras.linting.eslint" },
 
 		{ import = "lazyvim.plugins.extras.formatting.prettier" },
